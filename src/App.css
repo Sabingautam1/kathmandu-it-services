@@ -539,18 +539,30 @@ ul, ol {
   width: 44px;
   height: 44px;
   padding: 13px 11px;
-  border: 1px solid var(--border);
+  border: 0;
   border-radius: var(--radius-sm);
-  background: #fff;
+  background: linear-gradient(135deg, var(--blue), var(--navy));
+  box-shadow: 0 6px 16px rgba(0, 102, 204, 0.35);
   cursor: pointer;
   flex-direction: column;
   justify-content: space-between;
+  transition: background 0.25s, box-shadow 0.25s;
+}
+
+.nav-toggle:focus-visible {
+  outline: 3px solid var(--green-400);
+  outline-offset: 2px;
+}
+
+.navbar.open .nav-toggle {
+  background: var(--green);
+  box-shadow: 0 6px 16px rgba(0, 166, 81, 0.35);
 }
 
 .nav-toggle span {
   display: block;
   height: 2px;
-  background: var(--navy);
+  background: #fff;
   border-radius: 2px;
   transition: transform 0.25s, opacity 0.25s;
 }
