@@ -19,6 +19,19 @@ npm run build   # builds the React app into dist/
 npm start       # Express serves the API and dist/ on PORT (default 3001)
 ```
 
+## Deploying to Vercel
+
+The site is deployed on Vercel: the React build is served from Vercel's CDN and
+`api/index.js` runs the same Express app as a serverless function
+(see `vercel.json`). Pushing to `main` redeploys automatically.
+
+Set environment variables (ADMIN_TOKEN, SMTP_*, MAIL_TO) in the Vercel dashboard
+under Project → Settings → Environment Variables.
+
+> ⚠ Vercel's filesystem is temporary, so form submissions saved there are lost
+> when the function restarts. Configure SMTP so every enquiry and application
+> is emailed to you, or move storage to a hosted database.
+
 ## Project structure
 
 ```
@@ -27,10 +40,12 @@ shared/blog.js      Blog posts (add a new object to publish a post)
 shared/careers.js   Open positions, culture values, hiring steps
                     (all shared/ files are used by BOTH the React app and the API)
 server/
-  index.js          Express app, routes, rate limiting, static hosting
+  app.js            Express app, routes, rate limiting, static hosting
+  index.js          Local/self-hosted entry point (app.listen)
   validate.js       Contact-form validation (server side)
   storage.js        Saves submissions to server/data/<collection>.json
   mailer.js         Optional email notification via SMTP
+api/index.js        Vercel serverless entry point (exports the Express app)
 src/                React app (pages, components, styles)
 ```
 
