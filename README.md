@@ -2,6 +2,10 @@
 
 React (Vite) frontend + Express backend.
 
+**Live site:** https://kathmandu-it-services.vercel.app/
+
+[![Kathmandu IT Services home page](docs/screenshot.jpg)](https://kathmandu-it-services.vercel.app/)
+
 ## Getting started
 
 ```bash
